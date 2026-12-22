@@ -118,6 +118,18 @@ A PDF with selectable text:
 - Anything the action does not offer as an input, the command line does: see the
   [`wsw` options](https://github.com/websitescreenshotworld/websitescreenshotworld-cli#captures).
 
+## Getting help
+
+- **A bug in this action, or something it is missing:**
+  [open an issue](https://github.com/websitescreenshotworld/screenshot-action/issues).
+- **Your account, your plan or a capture that did not come out right:** email
+  support@websitescreenshotworld.com. Please leave API keys out of issues and emails.
+- **How the API works:** the
+  [API reference](https://www.websitescreenshotworld.com/api-documentation/developer-api).
+- **Whether the service is up:** [status.websitescreenshotworld.com](https://status.websitescreenshotworld.com).
+- **A security problem:** email support@websitescreenshotworld.com with "Security" in the subject, and do
+  not open a public issue.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
