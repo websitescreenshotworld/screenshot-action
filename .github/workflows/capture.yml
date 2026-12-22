@@ -1,0 +1,32 @@
+name: Capture (manual)
+
+# Run by hand from the Actions tab: one real capture through this action.
+# It needs the repository secret WSW_INSTANT_SNAP_API_KEY and uses one capture of that key's allowance.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "The page to capture"
+        required: true
+        default: "https://gazette.demoscreenshot.com"
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Capture the page with this action
+        id: shot
+        uses: ./
+        with:
+          url: ${{ inputs.url }}
+          api-key: ${{ secrets.WSW_INSTANT_SNAP_API_KEY }}
+      - name: Keep the file
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: capture
+          path: ${{ steps.shot.outputs.file }}
+          if-no-files-found: error

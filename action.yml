@@ -1,0 +1,90 @@
+name: "Website Screenshot World: capture a page"
+description: "Save a screenshot or PDF of a web page from a workflow, for example after each deploy. Uses the Website Screenshot World API."
+author: "Silhouettec Solutions Private Limited"
+
+branding:
+  icon: "camera"
+  color: "blue"
+
+inputs:
+  url:
+    description: "The address of the page to capture."
+    required: true
+  api-key:
+    description: "Your Instant Snap API key (wsw_api_...). Pass it from a repository secret."
+    required: true
+  type:
+    description: "screenshot or pdf."
+    required: false
+    default: "screenshot"
+  output:
+    description: "Where to save the file. Default: screenshot.png, or page.pdf for a PDF."
+    required: false
+    default: ""
+  format:
+    description: "For a screenshot: png, jpeg, webp or tiff. For a PDF: image_pdf or document_pdf."
+    required: false
+    default: ""
+  full-page:
+    description: "true captures the whole page, not only the window. Screenshots only."
+    required: false
+    default: "true"
+  width:
+    description: "Browser window width in pixels."
+    required: false
+    default: ""
+  height:
+    description: "Browser window height in pixels."
+    required: false
+    default: ""
+  device:
+    description: "A phone or tablet to emulate, such as Pixel 7."
+    required: false
+    default: ""
+  country:
+    description: "Capture from another country, such as gb."
+    required: false
+    default: ""
+  hide:
+    description: "Elements to hide: comma-separated CSS selectors."
+    required: false
+    default: ""
+  allow-pop-ups:
+    description: "true leaves cookie banners and pop-ups in the picture."
+    required: false
+    default: "false"
+  allow-ads:
+    description: "true leaves ads in the picture."
+    required: false
+    default: "false"
+  cli-version:
+    description: "The version of @websitescreenshotworld/cli to run."
+    required: false
+    default: "0.2.2"
+
+outputs:
+  file:
+    description: "The path of the saved file."
+    value: ${{ steps.capture.outputs.file }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: capture
+      shell: bash
+      env:
+        WSW_INSTANT_SNAP_API_KEY: ${{ inputs.api-key }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_TYPE: ${{ inputs.type }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_FULL_PAGE: ${{ inputs.full-page }}
+        INPUT_WIDTH: ${{ inputs.width }}
+        INPUT_HEIGHT: ${{ inputs.height }}
+        INPUT_DEVICE: ${{ inputs.device }}
+        INPUT_COUNTRY: ${{ inputs.country }}
+        INPUT_HIDE: ${{ inputs.hide }}
+        INPUT_ALLOW_POP_UPS: ${{ inputs.allow-pop-ups }}
+        INPUT_ALLOW_ADS: ${{ inputs.allow-ads }}
+        INPUT_CLI_VERSION: ${{ inputs.cli-version }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/capture.sh"
