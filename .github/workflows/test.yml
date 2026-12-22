@@ -12,6 +12,6 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7.0.1
       - name: Check the command the action builds
         run: bash scripts/test.sh

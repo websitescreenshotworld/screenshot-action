@@ -17,7 +17,7 @@ jobs:
   capture:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7.0.1
       - name: Capture the page with this action
         id: shot
         uses: ./
@@ -25,7 +25,7 @@ jobs:
           url: ${{ inputs.url }}
           api-key: ${{ secrets.WSW_INSTANT_SNAP_API_KEY }}
       - name: Keep the file
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: capture
           path: ${{ steps.shot.outputs.file }}

@@ -50,7 +50,7 @@ jobs:
           output: shots/home-${{ github.sha }}.png
 
       - name: Keep the screenshot with the run
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: screenshot-${{ github.sha }}
           path: ${{ steps.shot.outputs.file }}
